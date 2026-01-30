@@ -1,0 +1,98 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pressing Under Pressure</title>
+<style>
+  body {
+    background: #0f0f0f;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    user-select: none;
+    margin: 0;
+    padding-top: 80px;
+  }
+  #message {
+    font-size: 32px;
+    margin-bottom: 40px;
+  }
+  #counter {
+    font-size: 18px;
+    opacity: 0.7;
+    margin-bottom: 20px;
+  }
+  button {
+    background: #00b140;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-size: 28px;
+    padding: 30px 70px;
+    cursor: pointer;
+  }
+  button:active {
+    transform: scale(0.96);
+  }
+</style>
+</head>
+<body>
+
+<div id="message">Loading...</div>
+<div id="counter"></div>
+<button onclick="press()">PRESS</button>
+
+<script>
+let presses = 0;
+let level = 0;
+
+// 🟢 CUSTOM LEVELS (EDIT THESE)
+const levels = [
+  { text: "Press the button.", required: 1 },
+  { text: "Press the button twice.", required: 2 },
+  { text: "Do NOT press the button.", required: 0 },
+  { text: "Press the button three times.", required: 3 },
+  { text: "Ignore this message.", required: 0 },
+  { text: "Press once. Or don't.", required: 0 },
+  { text: "Press the button exactly four times.", required: 4 },
+  { text: "You already failed.", required: 0 }
+];
+
+function loadLevel() {
+  presses = 0;
+  document.getElementById("message").innerText = levels[level].text;
+  document.getElementById("counter").innerText = "";
+}
+
+function press() {
+  presses++;
+  document.getElementById("counter").innerText = "Pressed: " + presses;
+}
+
+// Click anywhere to submit
+document.body.addEventListener("click", function(e) {
+  if (e.target.tagName !== "BUTTON") check();
+});
+
+function check() {
+  if (presses === levels[level].required) {
+    level++;
+    if (level >= levels.length) {
+      alert("YOU WIN.");
+      level = 0;
+    }
+    loadLevel();
+  } else {
+    alert("Wrong.");
+    level = 0;
+    loadLevel();
+  }
+}
+
+loadLevel();
+</script>
+
+</body>
+</html>
